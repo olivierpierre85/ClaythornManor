@@ -198,16 +198,14 @@ label drunk_day1_evening:
     The last plates go out.
 
     Lady Claythorn looks round the table and addresses us once more.
-    
-    I understand that there will be drinks in the billiard room.
 
-    That is good news.
+    I note that she mentions drinks in the billiard room.
 
-    But I supposed I should head to my room first.
+    But I suppose I should head to my room first.
 
     I have not even seen it yet, and my bag is up there.
 
-    A footman shows me the way.
+    I ask a footman to show me the way.
     """
 
     $ change_room('bedroom_drunk', dissolve)
@@ -237,17 +235,23 @@ label drunk_day1_evening:
 
     But not all of them.
 
+    I start to clean them up, or at least to move the broken ones under the bed.
+
     Then I notice the envelope on the desk.
 
     A welcome letter from our host, I assume.
+
+    I pick it up.
     """
+
+    $ play_music("mysterious")
 
     call drunk_letter_first_part
 
     """
     I read it twice.
 
-    Then a third time, to be sure the drink is not reading it for me.
+    Then a third time, to be sure I understand correctly.
 
     My wife.
 
@@ -255,25 +259,29 @@ label drunk_day1_evening:
 
     Nobody has spoken to me of Eleanor in years.
 
-    I made sure of that.
-
     The doctor.
 
-    I never looked at his face at the inquest.
+    I cannot remember much about him. It was so long ago.
 
-    And I do not remember the name.
+    And I was overwhelmed with grief.
 
-    There was a Doctor Baldwin a few chairs away from me at dinner.
+    But I remember the doctor at dinner.
 
     That could very well be him.
 
-    In fact, the more I think about it, the more I recognise his kind.
+    In fact, the more I think about it, the more I believe it is him.
 
-    Confident, as doctors always are.
+    Why bother writing a letter to tell me about it?
 
-    They make life-and-death decisions as if they were nothing.
+    I am not so drunk that I cannot see what is happening.
 
-    And sometimes innocent people die.
+    Someone here has ill intent towards the doctor.
+
+    Perhaps they have been wronged by him, just as I was.
+
+    And they think I am more likely to take revenge.
+
+    Ha. They may very well be right about that.
 
     I pick up one of the full bottles from the floor and pull the cork.
 
@@ -284,27 +292,37 @@ label drunk_day1_evening:
 
     $ set_drunk_mode(3)
 
+    $ play_music('upbeat')
+
     """
     My mind is calmer now, filled with one simple idea.
 
-    The doctor. It is good that he is here.
+    The doctor.
 
     I finally have a chance to put all of this behind me.
 
     I can set things right.
 
     I look at the letter and, without thinking, add my own part to it.
+    """
 
+    play sound writing_short
+
+    """
     Then I stand up, with difficulty.
 
-    I should probably go straight to bed, but my legs carry me out of the door.
+    I should probably go straight to bed.
+
+    I have a whole weekend to plan my revenge, after all.
+
+    But my legs carry me out of the door.
 
     I am standing in the hallway, not sure what to do next.
     """
 
     call change_time(21, 30)
 
-    $ play_music('upbeat')
+    
 
     # TODO add dialogs
     #   - He leaves his room with the door ajar (the doctor finds it that way,
@@ -345,6 +363,8 @@ label drunk_day1_dinner_host:
     Sole, poached, under a butter sauce.
 
     It is exquisite.
+
+    I have not eaten like this in a long while.
 
     The lady of the house ought to know that her cook deserves a rise.
 

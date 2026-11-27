@@ -27,7 +27,7 @@ THe drunk will describe the food with delight.
 ### FRiday => NEXT
 
 Then you go to your room and see the doctor letter. 
-You do not understand what is happening, fill with rage but first you need to be sure. Either check doctor's room or go and see him in the billiard room. (leave your room without closing it)
+You do not understand what is happening, fill with rage but first you need to be sure. Either check **doctor's room** or go and see him in the billiard room. (leave your room without closing it)
 
 ### SAturday
 Wake up drunk at breakfast, but either take whisky, and be really drunk in the woods. Kill yourself of sadness.
