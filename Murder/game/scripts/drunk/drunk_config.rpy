@@ -16,9 +16,10 @@ label init_drunk:
             # MAP Menus
             "day1_evening_map_menu" : drunk_day1_evening_map_menu,
 
-            # Friday evening: first-visit framing below stairs, and whether
-            # he made it to the billiard room before bed
-            "day1_evening_downstairs_visited" : False,
+            # Friday evening: how many locked bedroom doors he has rattled
+            # (the first one gets the full reaction), and whether he made it
+            # to the billiard room before bed
+            "day1_evening_doors_tried" : 0,
             "day1_evening_billiard_room_visited" : False,
 
             # Friday: every glass he empties. The sherry in the tea room and
@@ -43,7 +44,15 @@ label init_drunk:
                 relevant_chapters=['friday_evening', 'saturday_evening'],
             ),
             CharacterInformation(
-                2, "day1_drink",
+                2, "unfit_behaviour",
+                "You walked into a lady's bedroom without knocking on the first night",
+                content_negative="You did not walk in on anyone on the first night",
+                image_file="drunk_2",   # TODO proper image, an open bedroom door
+                chapters=['friday_evening'],
+                relevant_chapters=['friday_evening'],
+            ),
+            CharacterInformation(
+                3, "day1_drink",
                 "You read the letter, and drank until it went away",
                 content_negative="You read the letter, and put the bottle down",
                 image_file="drunk",
@@ -51,7 +60,7 @@ label init_drunk:
                 relevant_chapters=['friday_evening', 'saturday_morning', 'saturday_afternoon'],
             ),
             CharacterInformation(
-                3, "watered_flask",
+                4, "watered_flask",
                 "You filled your flask with water and a finger of whisky for the smell, and played the drunk all day",
                 content_negative="You took a full flask of whisky into the woods",
                 image_file="whisky",   # TODO proper image, a hip flask under a tap
@@ -59,7 +68,7 @@ label init_drunk:
                 relevant_chapters=['saturday_morning', 'saturday_afternoon'],
             ),
             CharacterInformation(
-                4, "shot_doctor",
+                5, "shot_doctor",
                 "You fired at Doctor Baldwin through the bracken and called it a rabbit",
                 content_negative="You lowered the rifle and let Doctor Baldwin walk on",
                 image_file="hunting_rifle",
@@ -67,7 +76,7 @@ label init_drunk:
                 relevant_chapters=['saturday_afternoon', 'saturday_evening'],
             ),
             CharacterInformation(
-                5, "understood",
+                6, "understood",
                 "You sat with the whole weekend behind a locked door and worked out what it was",
                 content_negative="You never put the weekend together",
                 image_file="murder_board",
@@ -75,7 +84,7 @@ label init_drunk:
                 relevant_chapters=['saturday_evening', 'sunday_afternoon'],
             ),
             CharacterInformation(
-                6, "played_dead",
+                7, "played_dead",
                 "You painted your throat with port, let your razor fall beneath your hand, and lay down to be found a suicide",
                 content_negative="You did not play dead",
                 image_file="throat_cut",   # TODO proper image, a razor and a port bottle on the washstand
@@ -83,7 +92,7 @@ label init_drunk:
                 relevant_chapters=['saturday_evening', 'sunday_morning', 'sunday_afternoon'],
             ),
             CharacterInformation(
-                7, "swapped_back",
+                8, "swapped_back",
                 "You rang the gong, and put the two plates back where Miss Marsh found them",
                 content_negative="You watched Miss Marsh move the plates, and let them lie",
                 image_file="swapping_of_plates",
