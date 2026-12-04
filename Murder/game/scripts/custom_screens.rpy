@@ -158,6 +158,32 @@ screen version_screen:
 init python:
     config.overlay_screens.append("version_screen")
 
+# TEMPORARY test switch: hides every drunk effect (scene wobble, dialogue
+# wobble, drunk map) while keeping drunk_mode itself, so the story is
+# unchanged. Shown whenever drunk_mode is on, remembered across restarts.
+screen drunk_toggle_screen:
+    if drunk_mode and not renpy.get_screen("bug_report_modal"):
+        modal False
+        zorder 1000
+        style_prefix "confirm"  # TODO use own style
+        frame:
+            xalign 1.0
+            yalign 0.0
+            xoffset -30
+            # Under the Report BUG button, or in its slot when it is hidden (map, progress)
+            yoffset (130 if overlay_ui_hidden() else 230)
+            ypadding 0
+            xpadding 0
+            textbutton ("Drunk mode: OFF" if persistent.drunk_effects_off else "Drunk mode: ON"):
+                xminimum 200
+                yminimum 80
+                # Real pointer, even over the drunk map where it is hidden
+                mouse "hover"
+                action [ToggleField(persistent, "drunk_effects_off"), Function(refresh_drunk_layer)]
+
+init python:
+    config.overlay_screens.append("drunk_toggle_screen")
+
 screen debug_screen:
     modal False
     zorder 1000
@@ -276,9 +302,16 @@ init python:
         3: dict(zoom=1.14, shift_x=16, shift_y=8, shift_time=1.6, sway=3.0, sway_time=1.9, text_x=4, text_y=2),
     }
 
+    # With the test switch off, the wobbles keep their timings but move by
+    # nothing, so a bare "show layer master at drunk_wobble_layer" in a
+    # script is harmless too
+    DRUNK_WOBBLE_STILL = dict(zoom=1.0, shift_x=0, shift_y=0, sway=0, text_x=0, text_y=0)
+
     def drunk_dial(strength, name):
         # strength None follows drunk_strength, so a bare
         # "show layer master at drunk_wobble_layer" matches what change_room applies.
+        if persistent.drunk_effects_off and name in DRUNK_WOBBLE_STILL:
+            return DRUNK_WOBBLE_STILL[name]
         return DRUNK_WOBBLE_LEVELS[strength or store.drunk_strength][name]
 
 transform drunk_wobble_layer(strength=None):
@@ -299,6 +332,105 @@ transform drunk_wobble_layer(strength=None):
     parallel:
         linear (drunk_dial(strength, "sway_time")) rotate (drunk_dial(strength, "sway"))
         linear (drunk_dial(strength, "sway_time")) rotate (-drunk_dial(strength, "sway"))
+        repeat
+
+# Drunk map (in_game_map_menu while drunk_mode is on)
+init python:
+    import math
+
+    # Dials per strength, same scale as DRUNK_WOBBLE_LEVELS.
+    # cursor_follow = how fast the drawn pointer catches up with the real one (higher = tighter),
+    # cursor_wander = pixels the drawn pointer drifts around even when the mouse is still,
+    # sway_* = drift of the whole map in pixels / seconds per swing,
+    # ghost_* = the double-vision copy: drift in pixels, opacity, seconds per swing.
+    DRUNK_MAP_LEVELS = {
+        1: dict(cursor_follow=6.0, cursor_wander=5, sway_x=5, sway_y=3, sway_time=1.5, ghost_x=8, ghost_y=4, ghost_alpha=0.25, ghost_time=1.3),
+        2: dict(cursor_follow=4.0, cursor_wander=10, sway_x=10, sway_y=6, sway_time=1.3, ghost_x=16, ghost_y=8, ghost_alpha=0.35, ghost_time=1.1),
+        3: dict(cursor_follow=2.5, cursor_wander=18, sway_x=20, sway_y=12, sway_time=1.6, ghost_x=28, ghost_y=14, ghost_alpha=0.45, ghost_time=1.4),
+    }
+
+    def drunk_map_dial(strength, name):
+        return DRUNK_MAP_LEVELS[strength or store.drunk_strength][name]
+
+    def drunk_map_sway_at():
+        # "at" list for the map block: sways only while drunk
+        return [drunk_map_sway()] if drunk_effects_shown() else []
+
+    class DrunkCursor(renpy.Displayable):
+        """
+        Full-screen layer drawing a pointer that trails behind the real
+        (hidden) mouse and wanders on its own. Clicks still land where the
+        real mouse is, so the player has to aim where Manning's hand will be.
+        """
+
+        # (image, hotspot x, hotspot y), same as config.mouse
+        CURSORS = {
+            False: ("images/ui/default-cursor-icon.png", 4, 0),
+            True: ("images/ui/hover-cursor-icon.png", 13, 0),
+        }
+
+        def __init__(self, strength=None, **kwargs):
+            super(DrunkCursor, self).__init__(**kwargs)
+            self.strength = strength
+            self.hovering = False
+            self.pos = None
+            self.last_st = None
+
+        def render(self, width, height, st, at):
+            rv = renpy.Render(width, height)
+
+            mouse_x, mouse_y = renpy.get_mouse_pos()
+
+            if self.pos is None or self.last_st is None or st < self.last_st:
+                self.pos = (mouse_x, mouse_y)
+            else:
+                # Frame-rate independent easing towards the real mouse
+                dt = min(st - self.last_st, 0.1)
+                blend = 1.0 - math.exp(-drunk_map_dial(self.strength, "cursor_follow") * dt)
+                self.pos = (
+                    self.pos[0] + (mouse_x - self.pos[0]) * blend,
+                    self.pos[1] + (mouse_y - self.pos[1]) * blend,
+                )
+            self.last_st = st
+
+            # Slow uneven drift on top of the lag
+            wander = drunk_map_dial(self.strength, "cursor_wander")
+            x = self.pos[0] + wander * math.sin(st * 1.3)
+            y = self.pos[1] + wander * 0.6 * math.sin(st * 2.1 + 1.0)
+
+            image, hot_x, hot_y = self.CURSORS[bool(self.hovering)]
+            cursor = renpy.render(renpy.displayable(image), width, height, st, at)
+            rv.blit(cursor, (int(x - hot_x), int(y - hot_y)))
+
+            renpy.redraw(self, 0)
+            return rv
+
+        def visit(self):
+            return [renpy.displayable(c[0]) for c in self.CURSORS.values()]
+
+transform drunk_map_sway(strength=None):
+    subpixel True
+    # Different periods on each axis so the map wanders rather than slides
+    parallel:
+        ease (drunk_map_dial(strength, "sway_time")) xoffset (drunk_map_dial(strength, "sway_x"))
+        ease (drunk_map_dial(strength, "sway_time")) xoffset (-drunk_map_dial(strength, "sway_x"))
+        repeat
+    parallel:
+        ease (drunk_map_dial(strength, "sway_time") * 1.37) yoffset (-drunk_map_dial(strength, "sway_y"))
+        ease (drunk_map_dial(strength, "sway_time") * 1.37) yoffset (drunk_map_dial(strength, "sway_y"))
+        repeat
+
+transform drunk_map_ghost(strength=None):
+    subpixel True
+    alpha (drunk_map_dial(strength, "ghost_alpha"))
+    # Mostly drifts to one side, like a second image that never quite lines up
+    parallel:
+        ease (drunk_map_dial(strength, "ghost_time")) xoffset (drunk_map_dial(strength, "ghost_x"))
+        ease (drunk_map_dial(strength, "ghost_time")) xoffset (-drunk_map_dial(strength, "ghost_x") * 0.4)
+        repeat
+    parallel:
+        ease (drunk_map_dial(strength, "ghost_time") * 1.6) yoffset (drunk_map_dial(strength, "ghost_y"))
+        ease (drunk_map_dial(strength, "ghost_time") * 1.6) yoffset (-drunk_map_dial(strength, "ghost_y"))
         repeat
 
 transform drunk_text_wobble(strength=None):

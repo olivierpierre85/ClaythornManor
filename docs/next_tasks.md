@@ -27,6 +27,9 @@ THe drunk will describe the food with delight.
 ### FRiday => NEXT
 
 MAP  choices, check the BEdrooms opening
+OK psychic
+
+IS Host really opened? See other players and check dialogs
 
 Then write every room one by one
 
@@ -89,6 +92,8 @@ add the lord the characters once the psychic discover him, but with weird things
 
 # Drunk 
 drunk transition, wobbly and weird? Try later.
+
+NEED AND OPTION disable drunk mode in the game setting
 
 **MANOR outside** Only one outside manor image? no front or back ? AND the storm should be at night!
 

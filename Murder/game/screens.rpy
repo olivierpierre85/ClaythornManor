@@ -111,7 +111,7 @@ screen say(who, what):
                 style "namebox"
                 text who id "who"
 
-        if drunk_mode:
+        if drunk_effects_shown():
             text what id "what" at drunk_text_wobble(drunk_strength) style "drunk_dialogue"
         else:
             text what id "what"

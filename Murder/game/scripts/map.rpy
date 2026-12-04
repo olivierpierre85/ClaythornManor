@@ -127,7 +127,7 @@ label change_floor(floor):
 # One arrow button for changing floors on the map screens. direction is -1
 # (left, down a floor) or +1 (right, up a floor). When there is no further
 # floor, a transparent spacer of the same size keeps the imagemap centred.
-screen map_floor_arrow(direction):
+screen map_floor_arrow(direction, cursor="hover"):
 
     $ arrow_target = selected_floor + direction
     # arrow_side is screen-local, so it cannot be used in [bracket] image
@@ -137,7 +137,7 @@ screen map_floor_arrow(direction):
 
     if MIN_FLOOR <= arrow_target and arrow_target <= MAX_FLOOR:
         imagebutton:
-            mouse "hover"
+            mouse cursor
             idle "gui/button/page_button_{}_idle_bright.png".format(arrow_side)
             hover "gui/button/page_button_{}_hover.png".format(arrow_side)
             yalign 0.5
@@ -220,6 +220,23 @@ screen in_game_map_menu(timed_menu):
     # Copy of the confirm style (TODO change later properly to a map style)
     style_prefix "confirm"
 
+    # Drunk map: the real pointer is hidden everywhere on this screen and
+    # DrunkCursor (added last, on top) draws a lagging one instead
+    default drunk_cursor = DrunkCursor()
+    $ drunk_map_on = drunk_effects_shown()
+    $ map_cursor = "drunk_hidden" if drunk_map_on else "hover"
+
+    if drunk_map_on:
+        # Invisible full-screen button behind everything, only there to hide
+        # the pointer where no hotspot or arrow sets one
+        button:
+            xfill True
+            yfill True
+            background None
+            keyboard_focus False
+            action NullAction()
+            mouse "drunk_hidden"
+
     python:
         ALREADY_TRIED_CHOICE = " (I already went there)"
 
@@ -255,33 +272,46 @@ screen in_game_map_menu(timed_menu):
                 xalign 0.5
 
             hbox:
-                use map_floor_arrow(-1)
+                # Whole map block sways while drunk (offsets only, so the
+                # hotspots move with the picture and stay clickable)
+                at drunk_map_sway_at()
+
+                use map_floor_arrow(-1, map_cursor)
 
                 use map_gold_frame:
 
-                    imagemap:
-                        idle "images/ui/map/map_idle_[selected_floor].png"
-                        hover "images/ui/map/map_hover_[selected_floor].png"
-                        insensitive "images/ui/map/map_insensitive_[selected_floor].png"
+                    fixed:
+                        fit_first True
 
-                        for hot in hotspots:
-                            hotspot (hot.area_points[0], hot.area_points[1], hot.area_points[2], hot.area_points[3]):
-                                if hot.active:
-                                    if hot.already_chosen and not seen_tutorial_already_chosen_map:
-                                        action [ SetVariable("show_tutorial_already_chosen_map", True), Return(hot.room) ]
+                        imagemap:
+                            idle "images/ui/map/map_idle_[selected_floor].png"
+                            hover "images/ui/map/map_hover_[selected_floor].png"
+                            insensitive "images/ui/map/map_insensitive_[selected_floor].png"
+
+                            for hot in hotspots:
+                                hotspot (hot.area_points[0], hot.area_points[1], hot.area_points[2], hot.area_points[3]):
+                                    if hot.active:
+                                        if hot.already_chosen and not seen_tutorial_already_chosen_map:
+                                            action [ SetVariable("show_tutorial_already_chosen_map", True), Return(hot.room) ]
+                                        else:
+                                            action Return(hot.room)
                                     else:
-                                        action Return(hot.room)
-                                else:
-                                    action None
-                                tooltip hot
-                                mouse "hover"
+                                        action None
+                                    tooltip hot
+                                    mouse map_cursor
 
-                        use map_annotations
+                            use map_annotations
 
-                use map_floor_arrow(1)
+                        # Double vision: a faint copy of the map drifting over the
+                        # real one. Plain image, so it never takes the clicks.
+                        if drunk_map_on:
+                            add "images/ui/map/map_idle_{}.png".format(selected_floor) at drunk_map_ghost()
+
+                use map_floor_arrow(1, map_cursor)
 
             # The hovered hotspot (if any) drives the caption under the map
             $ hovered_hotspot = GetTooltip()
+            $ drunk_cursor.hovering = bool(hovered_hotspot)
             if hovered_hotspot:
                 label hovered_hotspot.description:
                     yoffset -10
@@ -297,6 +327,9 @@ screen in_game_map_menu(timed_menu):
                     text_color gui.highlight_color
                     text_size 46
                     xalign 0.5
+
+    if drunk_map_on:
+        add drunk_cursor
 
 # Python classes
 init -1 python:

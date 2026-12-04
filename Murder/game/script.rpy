@@ -277,6 +277,8 @@ default current_time = time(14, 0)   # set by change_time; resolve_room_image pi
 define config.mouse = { }
 define config.mouse['default'] = [ ( "images/ui/default-cursor-icon.png", 4, 0) ]
 define config.mouse['hover'] = [ ( "images/ui/hover-cursor-icon.png", 13, 0) ]
+# Hides the real pointer on the drunk map, where DrunkCursor draws a lagging one instead
+define config.mouse['drunk_hidden'] = [ ( "images/ui/blank-cursor-icon.png", 0, 0) ]
 
 default all_menus = {}
 default all_choices = []

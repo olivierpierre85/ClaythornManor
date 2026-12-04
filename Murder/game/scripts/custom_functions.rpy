@@ -133,10 +133,7 @@ init python:
         renpy.scene()
         renpy.show(resolve_room_image(new_room))
 
-        if store.drunk_mode:
-            renpy.show_layer_at(drunk_wobble_layer(store.drunk_strength), layer="master")
-        else:
-            renpy.show_layer_at([], layer="master")
+        refresh_drunk_layer()
 
         if transition:
             renpy.with_statement(transition)
@@ -154,7 +151,18 @@ init python:
         store.drunk_mode = strength > 0
         if store.drunk_mode:
             store.drunk_strength = strength
-            renpy.show_layer_at(drunk_wobble_layer(strength), layer="master")
+        refresh_drunk_layer()
+
+    def drunk_effects_shown():
+        # drunk_mode is the story state; persistent.drunk_effects_off is the
+        # TEMPORARY test switch (drunk_toggle_screen) that hides every drunk
+        # effect without touching it
+        return store.drunk_mode and not persistent.drunk_effects_off
+
+    def refresh_drunk_layer():
+        # Puts the scene wobble on or off to match drunk_effects_shown()
+        if drunk_effects_shown():
+            renpy.show_layer_at(drunk_wobble_layer(store.drunk_strength), layer="master")
         else:
             renpy.show_layer_at([], layer="master")
 

@@ -297,7 +297,7 @@ label drunk_day1_evening_bedroom_psychic:
     She turns towards me.
     """
 
-    psychic -angry """
+    psychic angry """
     Mr Manning!
 
     Have you lost your manners entirely this evening, along with your sobriety?
@@ -436,8 +436,6 @@ label drunk_day1_evening_bedroom_host:
     I hear her let out her breath on the other side.
 
     No doubt Lady Claythorn will hear all about it before the night is out.
-
-    The gentleman who wandered into her bedroom.
 
     It will hardly be the first story of that kind told about me.
     """
