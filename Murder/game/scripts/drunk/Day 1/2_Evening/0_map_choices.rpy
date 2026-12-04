@@ -282,7 +282,7 @@ label drunk_day1_evening_bedroom_psychic:
     """
     I take hold of the handle and turn it.
 
-    To my great surprise, it gives.
+    To my surprise, it gives.
     """
 
     play sound door_open
@@ -294,21 +294,15 @@ label drunk_day1_evening_bedroom_psychic:
 
     There is a lady at the dressing table, in her dressing gown, with her hair down over her shoulders.
 
-    Miss Baxter, from dinner.
-
-    She is bent over a writing case.
-
-    She shuts it the instant she sees me in the mirror, and turns round.
+    She turns towards me.
     """
 
-    psychic """
+    psychic -angry """
     Mr Manning!
 
-    Have you mislaid your manners entirely this evening, along with your sobriety?
+    Have you lost your manners entirely this evening, along with your sobriety?
 
-    A gentleman knocks, sir. He waits to be bidden enter.
-
-    He does not come blundering into a lady's chamber like a bull into a china shop!
+    Who gave you permission to enter someone else's room without knocking?
     """
 
     drunk """
@@ -326,31 +320,31 @@ label drunk_day1_evening_bedroom_psychic:
 
     No, I see that now.
 
-    Too... too many flowers, for one thing.
-
     My apologies, madam.
 
     The doors. They all look the same, you see.
 
-    All these kings.
+    All these damn kings' names.
     """
 
     psychic """
-    Then I beg you to go and count your kings somewhere else, Mr Manning.
+    The rooms are not the problem here, Mr Manning, as you should be well aware.
 
-    And swiftly, before anyone sees you standing in my doorway.
+    Please go back to your room. You clearly need some sleep.
     """
 
+    drunk """
+    Of course, I am... I am sorry.
     """
-    I retreat into the hallway and pull the door shut behind me.
-    """
+
+    $ change_room('bedrooms_hallway')
 
     play sound door_shut
 
     """
-    A key turns in the lock at once.
+    I retreat into the hallway and she shuts the door behind me.
 
-    So now she locks it.
+    A key turns in the lock at once.
 
     I stand there for a moment, staring at the door.
 
@@ -358,9 +352,7 @@ label drunk_day1_evening_bedroom_psychic:
 
     I also notice that I am not as ashamed as I ought to be.
 
-    That is the drink, I expect.
-
-    Tomorrow I will be ashamed enough for both of us.
+    That will come tomorrow, I expect.
     """
 
     $ drunk_details.threads.unlock('unfit_behaviour')
