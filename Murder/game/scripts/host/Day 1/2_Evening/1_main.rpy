@@ -113,7 +113,7 @@ label host_day1_evening:
     """
 
     """
-    I nod, though I am not as sure as he is.
+    I smile, though I am not as sure as he is.
 
     Then he leaves without ceremony.
 

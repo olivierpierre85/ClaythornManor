@@ -89,25 +89,25 @@ label drunk_day1_evening_downstairs_blocked:
     drunk """
     Oh, I am fine, thank you.
 
-    I am merely visiting the place.
+    I am merely having a look around.
     """
 
     footman """
     I'm afraid the stairs are for the staff, sir.
 
-    Maybe you should join the others in the billiard room.
+    Perhaps you would care to join the others in the billiard room.
 
     There will be a choice of drinks there as well.
     """
 
     drunk """
-    Right, maybe I should head there.
+    Right. Perhaps I shall.
 
     Thank you.
     """
 
     footman """
-    You are welcome, sir.
+    Very good, sir.
     """
 
     return
@@ -189,7 +189,10 @@ label drunk_day1_evening_library:
 #   He does not knock, he does not think, he tries the handle.
 #   Locked: Harring, Moody, Miss Marsh, Doctor Baldwin, Captain Sinha.
 #   Open: Miss Baxter (in her room for the night), and Lady Claythorn's,
-#   where the maid is turning down the bed. Either one -> unfit_behaviour.
+#   which he goes into on purpose: empty until the maid comes in to turn
+#   down the bed, and 'the wrong door' is only what he tells her
+#   (etiquette_book).
+#   Either one -> unfit_behaviour.
 # ------------------------------------
 label drunk_day1_evening_bedroom_locked:
 
@@ -360,16 +363,12 @@ label drunk_day1_evening_bedroom_psychic:
     return
 
 
-# Lady Claythorn's room, empty but for the maid turning down the bed
-# (Lady Claythorn herself is about the house)
 label drunk_day1_evening_bedroom_host:
 
     $ change_room('bedrooms_hallway')
-
+    
     """
-    I take hold of the handle and turn it.
-
-    It opens.
+    I turn the handle. It gives without the slightest resistance.
     """
 
     play sound door_open
@@ -377,35 +376,118 @@ label drunk_day1_evening_bedroom_host:
     $ change_room('bedroom_host')
 
     """
-    This room is larger than mine.
+    There is nobody here.
 
-    Much larger.
+    The room is twice the size of mine, with silk on the walls and a fire laid in the grate.
 
-    There is a girl in a black dress and a white apron beside the bed, turning down the sheets.
+    Lady Claythorn's own room, I should think.
 
-    She jumps when she sees me and nearly drops the warming pan.
+    I close the door behind me, very gently.
+
+    I look about the room, with no particular aim in mind.
+
+    Then I stop in front of her writing desk.
+
+    There is a sheet of paper on it, written out in a careful hand.
+
+    'Welcome, everyone. My apologies for keeping you waiting.'
+
+    The speech from dinner.
+
+    She has gone over it in pencil, here and there, a word struck out and another put in.
+
+    But the corrections are in a different hand.
+
+    It looks as though somebody wrote the speech for her, and she corrected it afterwards.
+
+    Strange.
+
+    For good measure, I try to recall the hand of the letter I found in my room.
+
+    So far as I can tell, it matches neither of them.
+
+    So it seems Lady Claythorn is not the one who warned me about the doctor.
+
+    Interesting.
+    """
+
+    #TODO: very subtle clue? (like flowers next to harring bed)
+
+    """
+    Then I notice, next to the speech, a small book bound in red cloth.
+
+    I pick it up and turn it to the lamp.
+
+    'Manners and Rules of Good Society, by a Member of the Aristocracy.'
+
+    I know that book.
+
+    Eleanor bought me a copy, the year I was called to the Bar.
+
+    We were young and full of ourselves, and we were quite certain we would rise in the world.
+
+    'It would be good to know what to do if the King invites us,' she said.
+
+    She was laughing, but she meant it, a little.
+
+    And I read it, cover to cover.
+
+    How to leave a card, how to address a bishop, which fork to use for the fish.
+
+    It was a book for people like me.
+
+    People who were not raised to it, and who had to learn from a book what the others learnt in the nursery.
+    """
+
+    $ drunk_details.description_hidden.unlock('status')
+
+    """
+    But nobody born to a house like this one would ever need it.
+
+    And yet here it is, on Lady Claythorn's desk.
+
+    Well thumbed, too.
+
+    There is a slip of paper marking the chapter on dinner parties.
+
+    Odd.
+
+    That is odd.
+    """
+    
+    $ drunk_details.observations.unlock('etiquette_book')
+
+
+    play sound door_open
+
+    """
+    Behind me, the door opens.
+
+    I put the book down on the desk, a little too quickly.
+
+    There is a girl in a black dress and a white apron in the doorway, with a warming pan in her hands.
+
+    She jumps when she sees me and nearly drops it.
     """
 
     maid """
     Sir!
 
-    You cannot come in here, sir. This is her ladyship's room.
+    You cannot be in here, sir. This is her ladyship's room.
     """
 
     drunk """
     Is it?
 
-    It is a very fine room.
+    I am sorry, I was looking for my room and lost myself.
 
-    Very fine.
-
-    Much better than mine, I must say. Mine has broken glass under the bed.
+    This house is rather bigger than I am used to.
     """
 
     maid """
-    I am sure I could not say, sir.
+    Your room is the next door along, sir.
 
-    But you must go, please.
+    Please, you must go now.
 
     If her ladyship comes up and finds a gentleman in here...
     """
@@ -415,20 +497,14 @@ label drunk_day1_evening_bedroom_host:
 
     Wouldn't do. Would not do at all.
 
-    I was only looking for... for...
-    """
-
-    """
-    For what, exactly?
-
-    I have no idea.
-
-    The girl waits, still holding the warming pan in front of her, as if she might have to use it.
-    """
-
-    drunk """
     Good night to you, my dear.
+
+    Next door along. I shall remember that.
     """
+
+    $ change_room('bedrooms_hallway')
+
+    play sound door_shut
 
     """
     I back out of the room and close the door.
@@ -436,8 +512,6 @@ label drunk_day1_evening_bedroom_host:
     I hear her let out her breath on the other side.
 
     No doubt Lady Claythorn will hear all about it before the night is out.
-
-    It will hardly be the first story of that kind told about me.
     """
 
     $ drunk_details.threads.unlock('unfit_behaviour')

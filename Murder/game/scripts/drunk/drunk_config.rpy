@@ -118,6 +118,14 @@ label init_drunk:
                 chapters=['saturday_evening'],
                 relevant_chapters=['saturday_evening', 'sunday_afternoon'],
             ),
+            CharacterInformation(
+                3, "etiquette_book",
+                "You found a book of etiquette for beginners on Lady Claythorn's desk, the very one Eleanor once bought you",
+                content_negative="You did not look round Lady Claythorn's room",
+                image_file="book_mystery",   # TODO proper image, a red etiquette book on a writing desk
+                chapters=['friday_evening'],
+                relevant_chapters=['friday_evening', 'saturday_afternoon'],
+            ),
         ])
 
         drunk_objects = CharacterObjectList([
@@ -161,7 +169,7 @@ label init_drunk:
 
         drunk_extra_information = CharacterDescriptionHiddenList([
             # CharacterInformation(0, "background", "???"),
-            CharacterInformation(1, "status", "prominent family", unlock_chapters=[('host', 'friday_evening'), ('drunk', 'friday_afternoon')]),
+            CharacterInformation(1, "status", "not born one. The son of a cook, he studied his way to the Bar, and he and Eleanor were quite certain they would rise in the world", unlock_chapters=[('drunk', 'friday_evening')]), # The etiquette book in Lady Claythorn's room
             CharacterInformation(2, "age", "55-year-old ", unlock_chapters=[('drunk', 'friday_afternoon')]),
             CharacterInformation(2, "wife", "the untimely death of his wife. Still young and healthy, she would never have died if the doctor responsible for her operation hadn't been so high on opioids", is_important = True, unlock_chapters=[('doctor', 'saturday_afternoon'), ('broken', 'saturday_afternoon'), ('drunk', 'friday_evening'), ('drunk', 'saturday_morning')]), # Confess to Doctor, to Moody at the hunt, and the letter in his own room (read on Friday, or again hungover on Saturday)
             CharacterInformation(3, "addict", "an addiction of his own. He started drinking regularly to numb the pain. It got worse and worse until he was no longer able", is_important = True, unlock_chapters=[('broken', 'friday_evening'), ('captain', 'friday_evening'), ('doctor', 'friday_evening'), ('lad', 'friday_evening'), ('host', 'friday_evening'), ('drunk', 'friday_afternoon')]), # Everyone
@@ -175,7 +183,8 @@ label init_drunk:
             ], drunk_name
         )
         drunk_description = """
-        A <info:age> gentleman, raised in a <info:status>, he hasn't been the same since <info:wife>.
+        A <info:age> gentleman, though <info:status>.
+        He hasn't been the same since <info:wife>.
         Ironically, the ordeal drove Samuel Manning to <info:addict> to perform his duties as a <info:job>.
         Now, almost all of them <info:heroic_act>.
         The one pleasure the drink has never taken from him is <info:food>.
@@ -185,7 +194,8 @@ label init_drunk:
         """
 
         # drunk_description_full = """
-        # An older gentleman, raised in a prominent family, he hasn't been the same since the untimely death of his wife.
+        # An older gentleman, though not born one. The son of a cook, he studied his way to the Bar, and he and Eleanor were quite certain they would rise in the world.
+        # He hasn't been the same since the untimely death of his wife.
         # Still young and healthy, she would never have died if the doctor responsible for her operation hadn't been so high on opioids.
         # Ironically, the ordeal drove Samuel Manning to an addiction of his own. He started drinking regularly to numb the pain. It got worse and worse until he was no longer able to perform his duties as a lawyer, losing cases he should have won and disparaging his clients.
         # Now, almost all of them have left him; only the poorest and the most desperate would ever hire him. He assumes that this choice of clients has made him look like a fervent defender of the poor in the eyes of Lady Claythorn, hence his invitation.

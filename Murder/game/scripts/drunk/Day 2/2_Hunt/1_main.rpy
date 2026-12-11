@@ -84,6 +84,15 @@ label drunk_day2_hunt_afternoon_clear:
 
     # TODO add dialogs
 
+    if drunk_details.observations.is_unlocked('etiquette_book'):
+
+        # TODO add dialogs
+        #   - The doctor's back in his sights, and the red book comes back to him:
+        #     a hostess who learnt her manners from a primer, a letter that
+        #     appeared on his desk. Somebody in this house is putting on a show.
+        #     A reason to lower the rifle.
+        pass
+
     $ time_left = 1
     call run_menu(TimedMenu("drunk_day2_hunt_menu_rabbit", [
         TimedMenuChoice('Raise the rifle and fire', 'drunk_day2_hunt_fire', early_exit=True),

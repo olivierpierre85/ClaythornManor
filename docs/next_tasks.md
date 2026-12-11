@@ -29,9 +29,19 @@ THe drunk will describe the food with delight.
 MAP  choices, check the BEdrooms opening
 OK psychic
 
-IS Host really opened? See other players and check dialogs
+IS Host really opened? OKis
+
+Rewrite drunk enters host room.
+He snoops around a little.
+IMportant, discover something here, something that the host didn't tell during a path? Letter to explain the whole darned thing => So it gives the drunk a reason NOT to kill the doctor. (add thread). Here give me options on what he can find the room, based on the host own stories
+
+Then the maid enters and he has to leave, pretending he opened the wrong room.
+
+
 
 Then write every room one by one
+- Downstairs,
+- ....
 
 ### SAturday
 Wake up drunk at breakfast, but either take whisky, and be really drunk in the woods. Kill yourself of sadness.

@@ -1,5 +1,5 @@
 label host_day1_evening_debrief:
-    # Mistakes counter
+    # Mistakes counter (TODO: Check it is the best way)
     python:
         host_debrief_fault_count = 0
         host_debrief_fault_index = 0
@@ -114,7 +114,6 @@ label host_day1_evening_debrief:
             """
 
             butler """
-            
             Even so, you might have run by chance into a guest, and that would have raised questions.
 
             You should not take such a risk.

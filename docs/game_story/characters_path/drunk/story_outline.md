@@ -20,7 +20,8 @@ Seated on Lady Claythorn's left. Dinner is half-seen through the drink, except t
 - **The letter** (his room, straight after dinner, so it is already on the desk when the doctor looks in during the party): in a woman's hand, naming the doctor as Eleanor's killer (`wife`, and doctor `fraud`). He writes the burned second half. Then **DRINK or not**:
   - **Drink** (`day1_drink`) — the only option on a first run.
   - **Put the bottle down** — an intuition option, unlocked only after dying `despair`.
-- **The house** (map), then the **billiard room** to drink and sleep. He wakes alone and carries off every bottle worth the name (`raided_bar`, and the `port` he will need on Sunday), or leaves them on the bar.
+- **The house** (map). Lady Claythorn's door (Henry IV, next to his George IV) is open and the room empty: on her desk the dinner speech, and beside it *Manners and Rules of Good Society*, the primer for the not-born-to-it that Eleanor once gave him (`etiquette_book`, pays off at the hunt as a reason to lower the rifle). The maid walks in and he plays the man at the wrong door (`unfit_behaviour`).
+- Then the **billiard room** to drink and sleep. He wakes alone and carries off every bottle worth the name (`raided_bar`, and the `port` he will need on Sunday), or leaves them on the bar.
 
 ### ☀️ Saturday Morning — `drunk_day2_morning`
 Two versions. Drank: he wakes remembering nothing, reads the letter as new, finds his own handwriting on it, burns it, and fills the flask because his hands demand it. Sober: first clear morning in years, he burns the letter and chooses the flask — **water with a finger of whisky for the smell** (`watered_flask`, unlocks `lie`) or whisky. Then the shared breakfast: Moody found dead, the hunt announced, the men take rifles.
@@ -51,7 +52,7 @@ Hidden at the serving hatch, he watches the last three (lad, psychic, nurse) lay
 ---
 
 ## 🧵 Threads (see `drunk_config.rpy`)
-`raided_bar`, `day1_drink`, `watered_flask`, `shot_doctor`, `understood`, `played_dead`, `swapped_back` (choices); `phone_call`, `butler_face` (observations); `port` (object).
+`raided_bar`, `day1_drink`, `watered_flask`, `shot_doctor`, `understood`, `played_dead`, `swapped_back` (choices); `etiquette_book`, `phone_call`, `butler_face` (observations); `port` (object).
 
 ## 🎬 Endings
 `despair` (intuition), `spared`, `throat_cut`, `silenced`, `found_out`, `survived`.

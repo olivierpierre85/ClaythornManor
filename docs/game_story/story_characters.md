@@ -77,6 +77,7 @@ A nurse who was also in China. She ratted out the Psychic to the Captain regardi
 She assumed she was invited by Lady Claythorn because of her service in the army.
 
 ### The Drunk (Samuel Manning)
+Not born a gentleman: the son of a cook, he studied his way to the Bar. He and his wife Eleanor were certain they would rise in the world (she bought him *Manners and Rules of Good Society* the year he was called, 'in case the King invites us').
 Drinks because of his deceased wife (5 years ago). He blames an incompetent doctor.
 He forgets everything when he wakes up. This leads to a black-out, then a skip to the next day (with an option to drink more). You must find a way to make him stop drinking so that the option not to drink appears.
 He might have killed someone whilst drink-driving one day (the Captain's wife? TODO: develop).
