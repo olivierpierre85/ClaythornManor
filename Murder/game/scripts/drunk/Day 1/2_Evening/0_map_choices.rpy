@@ -17,7 +17,7 @@ label drunk_day1_evening_map_menu:
             map_choice('garage', 'drunk_day1_evening_downstairs_blocked'),
             map_choice('gun_room', 'drunk_day1_evening_downstairs_blocked'),
             # Ground floor
-            map_choice('tea_room', 'drunk_day1_evening_tea_room', 10),
+            map_choice('tea_room', 'drunk_day1_evening_tea_room', 20),
             map_choice('dining_room', 'drunk_day1_evening_dining_room', 10),
             map_choice('manor_garden', 'drunk_day1_evening_garden', 10),
             map_choice('entrance_hall', 'drunk_day1_evening_entrance_hall', 10),
@@ -96,8 +96,6 @@ label drunk_day1_evening_downstairs_blocked:
     I'm afraid the stairs are for the staff, sir.
 
     Perhaps you would care to join the others in the billiard room.
-
-    There will be a choice of drinks there as well.
     """
 
     drunk """
@@ -120,18 +118,39 @@ label drunk_day1_evening_tea_room:
 
     $ change_room('tea_room')
 
-    # TODO add dialogs
-    #   - Already put straight, the glasses gone (host_day1_evening_tea_room). The couch he slept on
+    """
+    The tea room.
+
+    The glasses are gone, and so is the tray of drinks in the corner.
+
+    Not a drop left behind.
+
+    I sit down on the couch for a moment.
+
+    It is very comfortable.
+
+    If I close my eyes now, I won't wake until breakfast.
+
+    I get up before that happens.
+    """
 
     return
 
 
+# Empty, and every bottle cleared away
 label drunk_day1_evening_dining_room:
 
     $ change_room('dining_room')
 
-    # TODO add dialogs
-    #   - The staff clearing the last of the dinner service
+    """
+    The long table is empty and the candles are out.
+
+    I walk along the chairs to my own place, near the head of the table.
+
+    My glass has gone, naturally.
+
+    Not much else to see here.
+    """
 
     return
 
@@ -140,8 +159,25 @@ label drunk_day1_evening_garden:
 
     $ change_room('manor_garden')
 
-    # TODO add dialogs
-    #   - Rain, and the wind getting up
+    play sound thunder
+
+    """
+    I open the garden door and step outside.
+
+    The rain hits me at once, and the wind throws it in my face.
+
+    It is cold enough to take my breath away.
+
+    Cold weather has always sobered me up and for a moment, everything is very clear.
+
+    The letter. The doctor. Eleanor.
+
+    I stand there trying to think of my next move.
+
+    Then the cold gets the better of me.
+
+    I go back inside and drip all over Lady Claythorn's floor.
+    """
 
     return
 
@@ -150,17 +186,46 @@ label drunk_day1_evening_entrance_hall:
 
     $ change_room('entrance_hall')
 
-    # TODO add dialogs
+    """
+    The great hall is empty.
+
+    From the billiard room, I can hear voices and the click of the balls.
+
+    That is clearly where the action is tonight.
+    """
 
     return
 
 
+# A footman's livery on its peg (broken_day1_evening_servant_stairs).
+# He is the son of a cook: he knows this sort of stair.
 label drunk_day1_evening_servant_stairs:
 
     $ change_room('servant_stairs')
 
-    # TODO add dialogs
-    #   - A footman's livery on its peg (broken_day1_evening_servant_stairs)
+    """
+    A plain door, set into the panelling, with no moulding round it.
+
+    Behind it, a narrow stair, bare boards, and a smell of coal and boot polish.
+
+    The servants' stair.
+
+    I know this sort of stair.
+
+    My mother went up and down one very like it all day long, whenever she was not at the stove.
+
+    I used to sit on the bottom step and wait for her.
+
+    A footman's livery hangs on a peg by the door.
+
+    I touch the sleeve.
+
+    Good cloth. Better than the suit I wore for my first case.
+
+    The footman, at least, has kept his position.
+
+    I close the door quietly, the way my mother taught me to.
+    """
 
     return
 
@@ -169,17 +234,105 @@ label drunk_day1_evening_portrait_gallery:
 
     $ change_room('portrait_gallery')
 
-    # TODO add dialogs
+    """
+    A long gallery of portraits.
+
+    Claythorns, I suppose, generation after generation of them.
+
+    Men in armour, men in wigs, men with dogs.
+
+    Every one of them looks down at me as if I had come to sweep the chimney.
+
+    I know that look.
+
+    I see it on the bench every time I stand up to speak.
+    """
+
+    drunk """
+    Good evening, gentlemen.
+
+    Ladies.
+
+    Please, don't get up.
+    """
+
+    """
+    None of them does.
+
+    I make a little bow and nearly lose my balance.
+
+    The gentleman with the dogs does not look amused.
+    """
 
     return
 
 
+# The genealogy left open at Claythorn (host_day1_evening_library), too
+# small to read in his state. 'The Tenant of Wildfell Hall', Eleanor's
+# book (the doctor's library TODO). Then he dozes off in an armchair (20 min).
 label drunk_day1_evening_library:
 
     $ change_room('library')
 
-    # TODO add dialogs
-    #   - The genealogy left open at Claythorn (host_day1_evening_library)
+    """
+    A library, and a good one.
+
+    Shelves up to the ceiling, and a ladder on rails to reach the top.
+
+    A heavy book lies open on the table.
+
+    A dictionary of the landed gentry, open at the page for Claythorn.
+
+    I bend over it and try to read.
+
+    The print is very small, and it will not keep still.
+
+    Earls and daughters and dates, swimming about the page.
+
+    I give up and leave the book as I found it.
+
+    On a lower shelf, a title catches my eye.
+
+    'The Tenant of Wildfell Hall.'
+
+    Eleanor's book.
+
+    She read it the last winter, in bed, with the lamp turned down.
+
+    She tried to tell me the story once.
+
+    A woman who runs away from a husband who drinks.
+
+    I told her it sounded very unlikely.
+
+    I take it off the shelf and weigh it in my hand.
+
+    Then I put it back.
+
+    I have a fair idea how it ends.
+
+    There is an armchair by the fire.
+
+    I sit down in it, only to rest my legs.
+    """
+
+    call wait_screen_transition()
+
+    play sound clock
+
+    """
+    The clock on the mantelpiece chimes.
+
+    I open my eyes.
+
+    The fire is lower than it was.
+
+    I have no idea how long I have been sitting here.
+
+    Long enough, in any case.
+
+    I get up and leave before the armchair can claim me for the night.
+    """
 
     return
 

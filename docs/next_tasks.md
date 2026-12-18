@@ -27,20 +27,12 @@ THe drunk will describe the food with delight.
 ### FRiday => NEXT
 
 MAP  choices, check the BEdrooms opening
-OK psychic
-
-IS Host really opened? OKis
-
-Rewrite drunk enters host room.
-He snoops around a little.
-IMportant, discover something here, something that the host didn't tell during a path? Letter to explain the whole darned thing => So it gives the drunk a reason NOT to kill the doctor. (add thread). Here give me options on what he can find the room, based on the host own stories
-
-Then the maid enters and he has to leave, pretending he opened the wrong room.
-
 
 
 Then write every room one by one
-- Downstairs,
+- Downstairs, BLOCKED
+- First floor, ongoing, to fix ai slop
+  - NEXT drunk_day1_evening_servant_stairs => Then grammar fix
 - ....
 
 ### SAturday
